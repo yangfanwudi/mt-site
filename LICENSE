@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 yangfanwudi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 附加说明（内容与素材 / Additional terms for content & assets）
+
+1. 本仓库中的**游戏名称、英雄立绘等游戏相关素材**（《我叫MT：崛起》）的著作权归原权利方所有，
+   本站仅作为非营利玩家攻略在合理范围内引用，二创内容与游戏官方无关。
+   The game title and in-game artwork of *MT: Rise* belong to their respective rights holders.
+   They are referenced here in a non-profit fan-guide context only.
+
+2. 站点中的**攻略文本与数据**（data/ 目录、各页面正文）整理自网络公开攻略，
+   按「仅供学习交流」使用；转载或商用前请自行确认来源许可。
+   Guide text and data are compiled from public sources for learning and exchange only.
+
+3. 本站的**站点代码、样式与页面结构**（HTML/CSS/JS）按上述 MIT 许可证开放。
+   The site code, styles and page structure are released under the MIT license above.
+
+4. 本站永不接入广告（不部署 AdSense、ads.txt 等）；如发现仓库中出现广告配置，请反馈。
+   This site will never run ads (no AdSense / ads.txt). Please report any ad config found in this repo.

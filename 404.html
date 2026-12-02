@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面未找到（404） · 我叫MT：崛起 · 攻略站</title>
+<meta name="description" content="你访问的页面不存在（404）。请从首页继续浏览《我叫MT：崛起》中文玩家攻略站。Page not found (404) — continue browsing the MT: Rise fan guide from the home page.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="https://mt.vocabfan.online/assets/img/favicon-32.png">
+<style>
+:root{--bg:#131009;--panel:#211c15;--fg:#e8e1d3;--mut:#b9a98c;--ac:#d9b36c;--ln:#3a3226}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:9vh 20px 52px;text-align:center}
+.crumb{text-align:left;font-size:13.5px;margin:0 0 40px;opacity:.75}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+.code{font-size:72px;line-height:1;margin:0 0 18px;color:var(--ac);font-weight:700}
+p{margin:0 0 12px;opacity:.92}
+.links{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;margin:30px 0 0;padding:0}
+.links a{display:inline-block;padding:9px 20px;border:1px solid var(--ln);border-radius:999px;font-size:15px}
+.links a:hover{border-color:var(--ac)}
+footer{border-top:1px solid var(--ln);padding:22px 20px 36px;font-size:12.5px;color:var(--mut)}
+.foot{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+html[lang="en"] [data-lang="zh"],html[lang="zh-CN"] [data-lang="en"]{display:none!important}
+@media(max-width:520px){main{padding-top:6vh}.code{font-size:56px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="https://mt.vocabfan.online/"><span data-lang="zh">← 返回首页</span><span data-lang="en">← Back to home</span></a></p>
+  <p class="code" aria-hidden="true">404</p>
+  <h1><span data-lang="zh">页面未找到</span><span data-lang="en">Page not found</span></h1>
+  <p><span data-lang="zh">你要访问的地址在本站不存在，可能已被移动或从未创建。</span><span data-lang="en">The address you visited does not exist on this site. It may have been moved, or never existed.</span></p>
+  <p><span data-lang="zh">可以从下面的入口继续浏览：</span><span data-lang="en">Continue from one of the entrances below:</span></p>
+  <nav class="links" aria-label="站点入口 / Site links">
+    <a href="https://mt.vocabfan.online/"><span data-lang="zh">返回首页</span><span data-lang="en">Home</span></a>
+    <a href="https://mt.vocabfan.online/heroes.html"><span data-lang="zh">英雄图鉴</span><span data-lang="en">Heroes</span></a>
+    <a href="https://mt.vocabfan.online/beginner.html"><span data-lang="zh">新手入门</span><span data-lang="en">Beginner</span></a>
+    <a href="https://mt.vocabfan.online/feedback.html"><span data-lang="zh">反馈问题</span><span data-lang="en">Feedback</span></a>
+  </nav>
+</main>
+<footer>
+  <div class="foot">
+    <span>© 2026 我叫MT：崛起 · 攻略站</span>
+    <span data-lang="zh">玩家非营利攻略站，与游戏官方无关，仅供学习交流。</span>
+    <span data-lang="en">Non-profit fan-made guide, not affiliated with the game's official team.</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var key = 'mt-lang', saved = 'zh';
+  try { saved = localStorage.getItem(key) || 'zh'; } catch (e) {}
+  document.documentElement.lang = saved === 'en' ? 'en' : 'zh-CN';
+})();
+</script>
+</body>
+</html>

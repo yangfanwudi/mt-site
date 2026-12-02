@@ -129,11 +129,13 @@
       list.push({
         name:    h.name || h.id || '未知英雄',
         img:     h.img || '',
+        w:       h.w || 0,   /* 立绘内嵌尺寸（显式宽高，防止布局偏移） */
+        h:       h.h || 0,
         faction: h.faction || '',
         rarity:  h.rarity || '',
         role:    h.role || '',
         tier:    h.tier || '',
-        obtain:  h.obtain || '待补充',
+        obtain:  h.obtain || '未注明',
         summary: h.summary || '培养建议整理中。',
         skills:  Array.isArray(h.skills)
                    ? h.skills.filter(function (s) { return s && typeof s === 'object'; })
@@ -213,8 +215,10 @@
        加载失败自动移除并回落到首字相框 */
     var avatar;
     if (h.img) {
+      /* 数据提供真实内嵌尺寸（data/heroes.js 的 w/h），显式声明宽高防止布局偏移 */
+      var imgDim = (h.w > 0 && h.h > 0) ? ' width="' + h.w + '" height="' + h.h + '"' : '';
       avatar = '<span class="' + avatarCls + ' avatar--hasimg" aria-hidden="true">' +
-        '<img src="' + esc(h.img) + '" alt="" loading="lazy" onerror="this.remove()">' +
+        '<img src="' + esc(h.img) + '" alt=""' + imgDim + ' loading="lazy" onerror="this.remove()">' +
         '<span class="avatar__glyph">' + glyph + '</span></span>';
     } else {
       avatar = '<span class="' + avatarCls + '" aria-hidden="true">' + glyph + '</span>';

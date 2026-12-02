@@ -49,7 +49,7 @@
   /* —— 文本（暖灰）—— */
   --text-primary:   #efe8da;
   --text-secondary: #c2b6a1;
-  --text-muted:     #8d8171;
+  --text-muted:     #a69983;   /* WCAG≥4.5：vs bg-card 5.75 / bg-elevated 5.64 / bg-soft 5.19 / badge底 5.35 */
 
   /* —— 状态色 —— */
   --info:    #7ba3d8;  --info-rgb:    123, 163, 216;
@@ -59,7 +59,7 @@
 
   /* —— 阵营色（联盟=蓝 / 部落=红 / 邪能=绿）—— */
   --alliance: #6d9bd8; --alliance-rgb: 109, 155, 216; --alliance-deep: #3c5f8f;
-  --horde:    #cf6156; --horde-rgb:    207, 97, 86;   --horde-deep:    #8f3a32;
+  --horde:    #cf6156; --horde-rgb:    207, 97, 86;   --horde-deep:    #8f3a32;  --horde-strong:  #e58e80;  /* 部落徽章文字：vs 徽章底(卡面混合) 6.11，WCAG≥4.5 */
   --neutral:  #5da583; --neutral-rgb:  93, 165, 131;  --neutral-deep:  #35664f;
 
   /* —— 稀有度（资质：高→低 暖金/银/青铜/灰）—— */
@@ -108,6 +108,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 1rem);
+  /* 预留滚动条槽位：内容（英雄卡等）由脚本渲染导致滚动条出现时，不再引发整页横向回流位移（CLS） */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -115,6 +117,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  /* 页头为 fixed（见 .site-header），此处预留其高度（64px 头体 + 1px 底边），
+     使 common.js 注入页头时不再推移正文 —— 消除注入时序造成的 CLS 竞态 */
+  padding-top: calc(var(--header-h) + 1px);
   font-family: var(--font-sans);
   font-size: 15.5px;
   line-height: 1.75;
@@ -200,7 +205,8 @@ ul, ol { margin: 0 0 .8em; padding-left: 1.3em; }
    04 顶部导航（结构由 MTCommon.mount 注入，类名契约不变）
    ============================================================ */
 .site-header {
-  position: sticky; top: 0; z-index: var(--z-header);
+  /* fixed 脱离文档流：脚本注入页头时正文不再位移（配合 body 的 padding-top 预留） */
+  position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-header);
   background: rgba(19, 16, 9, 0.94);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-strong);
@@ -320,7 +326,7 @@ ul, ol { margin: 0 0 .8em; padding-left: 1.3em; }
     linear-gradient(90deg,
       rgba(19, 16, 9, 0.88) 0%, rgba(19, 16, 9, 0.62) 45%,
       rgba(19, 16, 9, 0.38) 100%),
-    url("../img/banner-default.png") center 42% / cover no-repeat;
+    url("../img/banner-default.webp") center 42% / cover no-repeat;
   pointer-events: none;
 }
 .page-hero > .container { position: relative; z-index: 1; }
@@ -603,7 +609,7 @@ ul, ol { margin: 0 0 .8em; padding-left: 1.3em; }
   border: 1px solid var(--border-subtle);
   white-space: nowrap;
 }
-.badge--muted { color: var(--text-muted); background: rgba(141, 129, 113, 0.10); border-color: rgba(141, 129, 113, 0.35); }
+.badge--muted { color: var(--text-muted); background: rgba(166, 153, 131, 0.10); border-color: rgba(166, 153, 131, 0.35); }
 .badge--gold  { color: var(--gold-strong); background: rgba(var(--gold-rgb), 0.10); border-color: rgba(var(--gold-rgb), 0.45); }
 
 /* 稀有度 */
@@ -614,7 +620,7 @@ ul, ol { margin: 0 0 .8em; padding-left: 1.3em; }
 
 /* 阵营 */
 .badge--alliance { color: var(--alliance); background: rgba(var(--alliance-rgb), .10); border-color: rgba(var(--alliance-rgb), .45); }
-.badge--horde    { color: var(--horde);    background: rgba(var(--horde-rgb), .10);    border-color: rgba(var(--horde-rgb), .45); }
+.badge--horde    { color: var(--horde-strong); background: rgba(var(--horde-rgb), .10); border-color: rgba(var(--horde-rgb), .45); }
 .badge--neutral  { color: var(--neutral);  background: rgba(var(--neutral-rgb), .10);  border-color: rgba(var(--neutral-rgb), .45); }
 
 /* Tier：T0 金 / T1 紫 / T2 蓝 / T3 绿 */

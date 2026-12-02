@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +7,21 @@
   <meta name="description" content="我叫MT：崛起英雄图鉴：按阵营、稀有度、定位筛选英雄，支持按名称与技能名搜索，附 tier 评级、获取途径、技能说明与培养建议。">
   <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
   <!-- 样式在前：全站唯一样式文件 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="英雄图鉴 · 我叫MT：崛起 · 攻略站">
+  <meta property="og:description" content="我叫MT：崛起英雄图鉴：按阵营、稀有度、定位筛选英雄，支持按名称与技能名搜索，附 tier 评级、获取途径、技能说明与培养建议。">
+  <meta property="og:image" content="https://mt.vocabfan.online/assets/img/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="我叫MT：崛起攻略站封面图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="英雄图鉴 · 我叫MT：崛起 · 攻略站">
+  <meta name="twitter:description" content="我叫MT：崛起英雄图鉴：按阵营、稀有度、定位筛选英雄，支持按名称与技能名搜索，附 tier 评级、获取途径、技能说明与培养建议。">
+  <meta name="twitter:image" content="https://mt.vocabfan.online/assets/img/og-cover.png">
+  <link rel="preload" as="image" href="assets/img/banner-default.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="canonical" href="https://yangfanwudi.github.io/mt-site/heroes.html">
+  <link rel="canonical" href="https://mt.vocabfan.online/heroes.html">
 </head>
 <body>
   <!-- 页头（site-header）由 common.js 的 MTCommon.mount 注入到 body 顶部 -->
@@ -81,10 +94,11 @@
        页面逻辑在后；本页约定 common.js 置于最后，heroes.js 会自动等待
        MTCommon 可用后再调用 mount('heroes')，页头页脚仍由其注入）：
        ① data/heroes.js      英雄数据（window.MT_HEROES）
-       ② assets/js/heroes.js 页面逻辑：筛选 / 搜索 / 卡片渲染
-       ③ assets/js/common.js 全站公共脚本：页头 / 导航 / 页脚 -->
+       ② assets/js/common.js 全站公共脚本：页头 / 导航 / 页脚（同步挂载，避免布局偏移）
+       ③ assets/js/heroes.js 页面逻辑：筛选 / 搜索 / 卡片渲染 -->
   <script src="data/heroes.js"></script>
-  <script src="assets/js/heroes.js"></script>
   <script src="assets/js/common.js"></script>
+  <!-- 顺序改为 data → common → 页面脚本：骨架同步挂载在首帧前，消除页头注入的布局偏移竞态（heroes.js 两种顺序均兼容） -->
+  <script src="assets/js/heroes.js"></script>
 </body>
 </html>
