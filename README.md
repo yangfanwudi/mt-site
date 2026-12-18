@@ -22,15 +22,15 @@
 
 桌面端首页（1280×800 实拍）/ Desktop home (real capture at 1280×800):
 
-![首页桌面端截图](docs/screenshots/home-desktop.png)
+![首页桌面端截图](https://cdn.jsdelivr.net/gh/yangfanwudi/mt-site@1ceab3f88f3e34b541dac9a1db7503a7ca43906a/docs/screenshots/home-desktop.png)
 
 英雄图鉴页（1280×800 实拍）/ Heroes page:
 
-![英雄图鉴页截图](docs/screenshots/heroes-desktop.png)
+![英雄图鉴页截图](https://cdn.jsdelivr.net/gh/yangfanwudi/mt-site@1ceab3f88f3e34b541dac9a1db7503a7ca43906a/docs/screenshots/heroes-desktop.png)
 
 移动端首页（390×844 实拍，汉堡菜单与悬浮反馈按钮）/ Mobile home at 390×844:
 
-![首页移动端截图](docs/screenshots/home-mobile.png)
+![首页移动端截图](https://cdn.jsdelivr.net/gh/yangfanwudi/mt-site@1ceab3f88f3e34b541dac9a1db7503a7ca43906a/docs/screenshots/home-mobile.png)
 
 ## 目录结构 / Structure
 
